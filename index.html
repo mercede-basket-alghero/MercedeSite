@@ -535,6 +535,85 @@
           .auth-box h2 { font-size: 1.3rem !important; }
         }
 
+	/* =============================================
+   FIX LAPTOP / SCHERMI MEDI
+   ============================================= */
+
+/* Evita che testi della nav vadano a capo */
+.nav-item,
+.user-trigger,
+.brand-name {
+    white-space: nowrap;
+}
+
+@media (max-width: 1440px) {
+    .day-box { font-size: 0.95rem; }
+    .calendar-grid { gap: 7px; }
+}
+
+
+/* Nav e header fluidi */
+.nav-links {
+    gap: clamp(8px, 1.2vw, 20px);
+    flex-wrap: nowrap;
+}
+.nav-item {
+    font-size: clamp(0.62rem, 0.75vw, 0.75rem);
+    letter-spacing: clamp(0.2px, 0.06vw, 0.8px);
+}
+.user-trigger {
+    font-size: clamp(0.65rem, 0.8vw, 0.8rem);
+    padding: 10px clamp(10px, 1.4vw, 22px);
+}
+.brand-name {
+    font-size: clamp(0.7rem, 0.9vw, 0.85rem);
+}
+
+/* Contenuto: colonne laterali fluide */
+.container {
+    grid-template-columns: clamp(120px, 12vw, 220px) minmax(0, 1fr) clamp(120px, 12vw, 220px);
+    gap: clamp(12px, 2vw, 30px);
+}
+main { min-width: 0; } /* evita che il contenuto sfondi la griglia */
+
+/* Hero fluido */
+.hero-banner { height: clamp(240px, 28vw, 380px); }
+.hero-banner h1 { font-size: clamp(2.6rem, 5vw, 4.5rem); }
+
+/* --- LAPTOP (fino a 1440px) --- */
+@media (max-width: 1440px) and (min-width: 901px) {
+    header { height: 72px; padding: 0 2.5%; }
+    .brand { flex: 0 0 auto; }
+    .nav-links { flex: 1; }
+    .header-right { flex: 0 0 auto; }
+    .user-dropdown { top: 55px; }
+    .ads-sidebar { top: 95px; height: calc(100vh - 120px); }
+    .ad-card { height: 120px; }
+    .auth-box { padding: 28px; max-width: 560px; }
+}
+
+/* --- LAPTOP PICCOLI (fino a 1200px) --- */
+@media (max-width: 1200px) and (min-width: 901px) {
+    /* Nascondo le sidebar pubblicitarie per dare spazio al contenuto */
+    .ads-sidebar { display: none; }
+    .container { grid-template-columns: minmax(0, 1fr); padding: 20px 3%; }
+
+    .logo-box { width: 32px; height: 32px; }
+    .nav-item { letter-spacing: 0; }
+    #login-trigger { font-size: 0.68rem; padding: 9px 12px; }
+
+    /* Griglie interne della home: se strette vanno su 1 colonna */
+    #page-home > div:nth-child(2) { grid-template-columns: 1fr 1fr; }
+    .category-table th, .category-table td { padding: 12px; font-size: 0.85rem; }
+}
+
+/* --- Altezza ridotta (laptop 768px di altezza) --- */
+@media (max-height: 800px) and (min-width: 901px) {
+    header { height: 64px; }
+    .hero-banner { height: clamp(200px, 24vw, 300px); margin-bottom: 24px; }
+    .container { padding-top: 20px; padding-bottom: 20px; }
+}
+		
     </style>
 	<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
 </head>
@@ -639,7 +718,7 @@
                 <span onclick="handleLogout()" style="color: var(--danger);">🚪 Logout</span>
             </div>
         </div>
-        <button id="login-trigger" class="user-trigger" onclick="navigateTo('login')"><strong>Accedi o Registrati al MyMBA</strong></button>
+        <button id="login-trigger" class="user-trigger" onclick="navigateTo('login')"><strong>Accedi / Registrati</strong></button>
     </div>
 </header>
 
