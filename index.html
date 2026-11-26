@@ -613,6 +613,25 @@ main { min-width: 0; } /* evita che il contenuto sfondi la griglia */
     .hero-banner { height: clamp(200px, 24vw, 300px); margin-bottom: 24px; }
     .container { padding-top: 20px; padding-bottom: 20px; }
 }
+
+/* =============================================
+   ATLETI
+   ============================================= */
+.btn-small { background: var(--primary); color: white; border: none; border-radius: 10px; padding: 9px 16px; font-weight: 800; font-size: 0.75rem; cursor: pointer; transition: 0.2s; }
+.btn-small:hover { background: var(--primary-dark); transform: translateY(-2px); }
+.athlete-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; margin-top: 20px; }
+.athlete-card { background: white; border-radius: 20px; padding: 22px; box-shadow: var(--shadow); text-align: center; }
+.athlete-photo { width: 110px; height: 110px; border-radius: 50%; object-fit: cover; border: 4px solid var(--accent); background: #eef2f5; display: block; margin: 0 auto 14px; }
+.athlete-card p { font-size: 0.9rem; margin: 4px 0; }
+.athlete-link { display: inline-block; margin-top: 12px; color: var(--primary); font-weight: 800; font-size: 0.8rem; cursor: pointer; }
+.athlete-detail { display: grid; grid-template-columns: 260px 1fr; gap: 30px; align-items: center; }
+.athlete-detail .athlete-photo { width: 240px; height: 240px; }
+.stat-row { display: flex; justify-content: space-between; gap: 15px; padding: 10px 0; border-bottom: 1px solid #eee; }
+.stat-row b { color: var(--primary); }
+@media (max-width: 700px) {
+    .athlete-detail { grid-template-columns: 1fr; text-align: center; }
+    .athlete-detail .athlete-photo { width: 160px; height: 160px; }
+}
 		
     </style>
 	<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
@@ -819,15 +838,13 @@ main { min-width: 0; } /* evita che il contenuto sfondi la griglia */
                 <div style="display:flex; gap:10px;">
                     <select id="cal-month" onchange="renderCalendar()" style="width:150px; margin:0;">
                         <option value="0">Gennaio</option><option value="1">Febbraio</option>
-                        <option value="2" selected>Marzo</option><option value="3">Aprile</option>
+                        <option value="2">Marzo</option><option value="3">Aprile</option>
                         <option value="4">Maggio</option><option value="5">Giugno</option>
                         <option value="6">Luglio</option><option value="7">Agosto</option>
                         <option value="8">Settembre</option><option value="9">Ottobre</option>
                         <option value="10">Novembre</option><option value="11">Dicembre</option>
                     </select>
-                    <select id="cal-year" onchange="renderCalendar()" style="width:100px; margin:0;">
-                        <option value="2026" selected>2026</option><option value="2027">2027</option>
-                    </select>
+                    <select id="cal-year" onchange="renderCalendar()" style="width:100px; margin:0;"></select>
                 </div>
             </div>
 			
@@ -870,31 +887,31 @@ main { min-width: 0; } /* evita che il contenuto sfondi la griglia */
             <div id="cat-content">
                 <div id="section-femminile" class="cat-section" style="display: none;">
                     <table class="category-table">
-                        <thead><tr><th>Squadra</th><th>Livello</th><th>Coach</th></tr></thead>
+                        <thead><tr><th>Squadra</th><th>Livello</th><th>Giocatrici</th><th>Coach</th></tr></thead>
                         <tbody>
-                            <tr><td><b>Under 14 Femminile</b></td><td>Giovanile</td><td>-</td></tr>
-                            <tr><td><b>Under 17</b></td><td>Giovanile+</td><td>-</td></tr>
-                            <tr><td><b>Serie A2 Femminile</b></td><td>Senior</td><td>-</td></tr>
+                            <tr><td><b>Under 14 Femminile</b></td><td>Giovanile</td><td><button class="btn-small" onclick="showAthletes('femminile','Under 14 Femminile')">Visualizza Atlete</button></td><td>-</td></tr>
+                            <tr><td><b>Under 17</b></td><td>Giovanile+</td><td><button class="btn-small" onclick="showAthletes('femminile','Under 17')">Visualizza Atlete</button></td><td>-</td></tr>
+                            <tr><td><b>Serie A2 Femminile</b></td><td>Senior</td><td><button class="btn-small" onclick="showAthletes('femminile','Serie A2 Femminile')">Visualizza Atlete</button></td><td>-</td></tr>
                         </tbody>
                     </table>
                 </div>
                 <div id="section-maschile" class="cat-section" style="display: none;">
                     <table class="category-table">
-                        <thead><tr><th>Squadra</th><th>Livello</th><th>Coach</th></tr></thead>
+                        <thead><tr><th>Squadra</th><th>Livello</th><th>Giocatori</th><th>Coach</th></tr></thead>
                         <tbody>
-                            <tr><td><b>Under 14</b></td><td>Giovanile</td><td>Francesco</td></tr>
-                            <tr><td><b>DR1</b></td><td>Senior</td><td>-</td></tr>
+                            <tr><td><b>Under 14</b></td><td>Giovanile</td><td><button class="btn-small" onclick="showAthletes('maschile','Under 14')">Visualizza Atleti</button></td><td>Francesco</td></tr>
+                            <tr><td><b>DR1</b></td><td>Senior</td><td><button class="btn-small" onclick="showAthletes('maschile','DR1')">Visualizza Atleti</button></td><td>-</td></tr>
                         </tbody>
                     </table>
                 </div>
 				<div id="section-avanzate" class="cat-section" style="display: none;">
 					<table class="category-table">
-						<thead><tr><th>Squadra</th><th>Livello</th><th>Coach</th></tr></thead>
+						<thead><tr><th>Squadra</th><th>Livello</th><th>Giocatori</th><th>Coach</th></tr></thead>
 						<tbody>
-							<tr><td><b>Aquilotti</b></td><td>5-6 anni</td><td>-</td></tr>
-							<tr><td><b>Scoiattoli</b></td><td>7-8 anni</td><td>-</td></tr>
-							<tr><td><b>Esordienti</b></td><td>9-10 anni</td><td>-</td></tr>
-							<tr><td><b>Ragazzi</b></td><td>11-14 anni</td><td>-</td></tr>
+							<tr><td><b>Aquilotti</b></td><td>5-6 anni</td><td><button class="btn-small" onclick="showAthletes('avanzate','Aquilotti')">Visualizza Atleti</button></td><td>-</td></tr>
+							<tr><td><b>Scoiattoli</b></td><td>7-8 anni</td><td><button class="btn-small" onclick="showAthletes('avanzate','Scoiattoli')">Visualizza Atleti</button></td><td>-</td></tr>
+							<tr><td><b>Esordienti</b></td><td>9-10 anni</td><td><button class="btn-small" onclick="showAthletes('avanzate','Esordienti')">Visualizza Atleti</button></td><td>-</td></tr>
+							<tr><td><b>Ragazzi</b></td><td>11-14 anni</td><td><button class="btn-small" onclick="showAthletes('avanzate','Ragazzi')">Visualizza Atleti</button></td><td>-</td></tr>
 						</tbody>
 					</table>
 				</div>
@@ -943,8 +960,44 @@ main { min-width: 0; } /* evita che il contenuto sfondi la griglia */
 							</h3>
 							<div id="admin-users-list"></div>
 						</div>
+
+						<div style="background:#0f0f23; border:1px solid #333; border-radius:15px; padding:20px; margin-top:25px;">
+							<h3 style="color:#e94560; margin-bottom:15px; font-size:0.9rem; text-transform:uppercase; letter-spacing:1px;">🏀 Gestione Atleti</h3>
+							<input type="hidden" id="ath-edit-id">
+							<input type="text" id="ath-nome" placeholder="Nome e Cognome">
+							<input type="number" id="ath-eta" placeholder="Età" min="3" max="99">
+							<select id="ath-sector" onchange="fillAthTeams()">
+								<option value="femminile">Settore Femminile</option>
+								<option value="maschile">Settore Maschile</option>
+								<option value="avanzate">Minibasket</option>
+							</select>
+							<select id="ath-team"></select>
+							<div style="display:grid; grid-template-columns:repeat(3,1fr); gap:10px;">
+								<input type="number" id="ath-tl" placeholder="Tiri liberi (mese)" min="0">
+								<input type="number" id="ath-due" placeholder="Canestri da 2 (mese)" min="0">
+								<input type="number" id="ath-tre" placeholder="Canestri da 3 (mese)" min="0">
+							</div>
+							<label style="color:#888; font-size:0.8rem;">Foto profilo (opzionale)</label>
+							<input type="file" id="ath-photo" accept="image/*">
+							<button class="btn-primary" id="ath-save-btn" onclick="saveAthlete()">SALVA ATLETA</button>
+							<button class="btn-small" style="margin-top:10px;" onclick="resetAthForm()">Annulla modifica</button>
+							<div id="admin-athletes-list" style="margin-top:20px;"></div>
+						</div>
 					</div>
 				</div>
+            </div>
+        </div>
+
+        <div id="page-atleti" class="view hidden">
+            <button class="btn-small" onclick="navigateTo('categorie'); showCategory(athSector)">← Torna alle categorie</button>
+            <h2 id="atleti-title" style="color: var(--primary); margin: 20px 0 5px;"></h2>
+            <div id="atleti-grid" class="athlete-grid"></div>
+        </div>
+
+        <div id="page-atleta" class="view hidden">
+            <button class="btn-small" onclick="navigateTo('atleti')">← Torna all'elenco</button>
+            <div class="auth-box" style="max-width: 900px;">
+                <div id="atleta-detail" class="athlete-detail"></div>
             </div>
         </div>
 
@@ -1360,6 +1413,8 @@ function closeHistory() {
         if(viewId === 'calendar') renderCalendar();
         if(viewId === 'news') renderNews();
         if(viewId === 'profile') renderProfile();
+		if(viewId === 'atleti') renderAthleteList();
+		if(viewId === 'atleta') renderAthleteDetail();
 		if(viewId === 'live') {
 		    checkLiveStatus();
 		    if(currentUser) avviaTimerLive();
@@ -1382,6 +1437,8 @@ function closeHistory() {
     document.getElementById('admin-users-count').innerText = users.length;
     renderVisitorsList();
     renderUserDetails();
+    fillAthTeams();
+    renderAdminAthletes();
 }
 
 function adminDeleteUser(name) {
@@ -1966,7 +2023,8 @@ function uploadPhotos(event, matchId) {
 	mostraLoader();	
     document.querySelectorAll('.cat-section').forEach(s => s.style.display = 'none');
     document.getElementById('section-' + id).style.display = 'block';
-    document.getElementById('category-title').innerText = id === 'admin' ? '⚙️ Pannello Admin' : "🏀 Settore " + id.charAt(0).toUpperCase() + id.slice(1);
+    document.getElementById('category-title').innerText =
+        id === 'admin' ? '⚙️ Pannello Admin' : '🏀 ' + SECTOR_LABELS[id].titolo;
     if(id === 'admin') renderAdminPanel();
 }
 
@@ -2520,6 +2578,180 @@ function renderMieiPunti() {
 	    document.body.style.transition = 'background-image 1s ease';
 	    document.body.style.backgroundImage = `url('${bgGifs[currentBg]}')`;
 	}, 8000);
+
+	// =============================================
+	// CALENDARIO: parte dal mese corrente
+	// =============================================
+	function initCalendarSelectors() {
+	    const n = new Date(), y = n.getFullYear();
+	    const ys = document.getElementById('cal-year');
+	    ys.innerHTML = [y - 1, y, y + 1].map(v => `<option value="${v}">${v}</option>`).join('');
+	    ys.value = y;
+	    document.getElementById('cal-month').value = n.getMonth();
+	}
+	initCalendarSelectors();
+
+	// =============================================
+	// ATLETI
+	// =============================================
+	const TEAMS = {
+	    femminile: ['Under 14 Femminile', 'Under 17', 'Serie A2 Femminile'],
+	    maschile:  ['Under 14', 'DR1'],
+	    avanzate:  ['Aquilotti', 'Scoiattoli', 'Esordienti', 'Ragazzi']
+	};
+	const SECTOR_LABELS = {
+	    femminile: { titolo: 'Settore Femminile', atleti: 'Atlete' },
+	    maschile:  { titolo: 'Settore Maschile',  atleti: 'Atleti' },
+	    avanzate:  { titolo: 'Minibasket',        atleti: 'Atleti' }
+	};
+	const NO_PHOTO = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+	    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#dde3ed"/><circle cx="50" cy="38" r="18" fill="#9aa5b5"/><ellipse cx="50" cy="90" rx="32" ry="26" fill="#9aa5b5"/></svg>');
+
+	let athletes = JSON.parse(localStorage.getItem('athletes') || '[]');
+	let athSector = 'femminile', athTeam = '', athId = null;
+
+	function esc(s) {
+	    return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+	}
+	function saveAthletes() {
+	    try { localStorage.setItem('athletes', JSON.stringify(athletes)); return true; }
+	    catch (e) {
+	        alert("Spazio esaurito! Usa foto più piccole o elimina qualche atleta.");
+	        athletes = JSON.parse(localStorage.getItem('athletes') || '[]');
+	        return false;
+	    }
+	}
+	function athStats(a) {
+	    const tl = +a.tl || 0, due = +a.due || 0, tre = +a.tre || 0;
+	    return { canestri: tl + due + tre, punti: tl + due * 2 + tre * 3 };
+	}
+
+	// --- Pagine pubbliche ---
+	function showAthletes(sector, team) {
+	    athSector = sector; athTeam = team;
+	    navigateTo('atleti');
+	}
+	function showAthlete(id) {
+	    athId = id;
+	    navigateTo('atleta');
+	}
+	function renderAthleteList() {
+	    document.getElementById('atleti-title').innerText = `${SECTOR_LABELS[athSector].atleti} — ${athTeam}`;
+	    const list = athletes.filter(a => a.sector === athSector && a.team === athTeam);
+	    document.getElementById('atleti-grid').innerHTML = list.length ? list.map(a => `
+	        <div class="athlete-card">
+	            <img class="athlete-photo" src="${a.photo || NO_PHOTO}" alt="Profilo">
+	            <p><b>Nome e Cognome:</b> ${esc(a.nome)}</p>
+	            <p><b>Età:</b> ${esc(a.eta)}</p>
+	            <span class="athlete-link" onclick="showAthlete(${a.id})">Visualizza tutti i dettagli →</span>
+	        </div>`).join('')
+	        : `<p style="color:var(--gray); padding:30px;">Nessun profilo inserito per questa squadra.</p>`;
+	}
+	function renderAthleteDetail() {
+	    const a = athletes.find(x => x.id === athId);
+	    if (!a) { navigateTo('atleti'); return; }
+	    const s = athStats(a);
+	    const row = (l, v) => `<div class="stat-row"><span>${l}</span><b>${v}</b></div>`;
+	    document.getElementById('atleta-detail').innerHTML = `
+	        <img class="athlete-photo" src="${a.photo || NO_PHOTO}" alt="Profilo">
+	        <div>
+	            ${row('Nome e Cognome:', esc(a.nome))}
+	            ${row('Età:', esc(a.eta))}
+	            ${row('Livello:', esc(a.team))}
+	            ${row("Canestri totalizzati nell'ultimo mese:", s.canestri)}
+	            ${row("Tiri Liberi Realizzati nell'ultimo mese:", +a.tl || 0)}
+	            ${row("Canestri da 2 Realizzati nell'ultimo mese:", +a.due || 0)}
+	            ${row("Canestri da 3 Realizzati nell'ultimo mese:", +a.tre || 0)}
+	            ${row('Punteggio totale dei canestri:', s.punti)}
+	        </div>`;
+	}
+
+	// --- Pannello admin ---
+	function fillAthTeams(selected) {
+	    const s = document.getElementById('ath-sector').value;
+	    const sel = document.getElementById('ath-team');
+	    sel.innerHTML = TEAMS[s].map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join('');
+	    if (selected) sel.value = selected;
+	}
+	function resizePhoto(file, cb) {
+	    const r = new FileReader();
+	    r.onload = e => {
+	        const img = new Image();
+	        img.onload = () => {
+	            const S = 300, c = document.createElement('canvas');
+	            c.width = c.height = S;
+	            const m = Math.min(img.width, img.height);
+	            c.getContext('2d').drawImage(img, (img.width - m) / 2, (img.height - m) / 2, m, m, 0, 0, S, S);
+	            cb(c.toDataURL('image/jpeg', 0.8));
+	        };
+	        img.src = e.target.result;
+	    };
+	    r.readAsDataURL(file);
+	}
+	function saveAthlete() {
+	    if (!currentUser || currentUser.role !== 'HostWeb') return;
+	    const nome = document.getElementById('ath-nome').value.trim();
+	    const eta = document.getElementById('ath-eta').value;
+	    if (!nome || !eta) { alert("Inserisci almeno Nome e Cognome ed Età."); return; }
+	    const editId = document.getElementById('ath-edit-id').value;
+	    const file = document.getElementById('ath-photo').files[0];
+
+	    const finish = (photo) => {
+	        const id = editId ? +editId : Date.now();
+	        const old = athletes.find(a => a.id === id);
+	        const data = {
+	            id, nome, eta,
+	            sector: document.getElementById('ath-sector').value,
+	            team: document.getElementById('ath-team').value,
+	            tl: +document.getElementById('ath-tl').value || 0,
+	            due: +document.getElementById('ath-due').value || 0,
+	            tre: +document.getElementById('ath-tre').value || 0,
+	            photo: photo ?? (old ? old.photo : '')
+	        };
+	        if (old) Object.assign(old, data); else athletes.push(data);
+	        if (saveAthletes()) { resetAthForm(); renderAdminAthletes(); }
+	    };
+	    file ? resizePhoto(file, finish) : finish(null);
+	}
+	function resetAthForm() {
+	    ['ath-edit-id', 'ath-nome', 'ath-eta', 'ath-tl', 'ath-due', 'ath-tre', 'ath-photo']
+	        .forEach(id => document.getElementById(id).value = '');
+	    document.getElementById('ath-save-btn').innerText = 'SALVA ATLETA';
+	}
+	function editAthlete(id) {
+	    const a = athletes.find(x => x.id === id); if (!a) return;
+	    document.getElementById('ath-edit-id').value = a.id;
+	    document.getElementById('ath-nome').value = a.nome;
+	    document.getElementById('ath-eta').value = a.eta;
+	    document.getElementById('ath-sector').value = a.sector;
+	    fillAthTeams(a.team);
+	    document.getElementById('ath-tl').value = a.tl;
+	    document.getElementById('ath-due').value = a.due;
+	    document.getElementById('ath-tre').value = a.tre;
+	    document.getElementById('ath-save-btn').innerText = 'AGGIORNA ATLETA';
+	    document.getElementById('ath-nome').scrollIntoView({ behavior: 'smooth', block: 'center' });
+	}
+	function deleteAthlete(id) {
+	    if (!currentUser || currentUser.role !== 'HostWeb') return;
+	    const a = athletes.find(x => x.id === id);
+	    if (!a || !confirm(`Eliminare "${a.nome}"?`)) return;
+	    athletes = athletes.filter(x => x.id !== id);
+	    saveAthletes(); renderAdminAthletes();
+	}
+	function renderAdminAthletes() {
+	    const el = document.getElementById('admin-athletes-list'); if (!el) return;
+	    el.innerHTML = athletes.length ? athletes.map(a => `
+	        <div style="display:flex; align-items:center; gap:12px; padding:10px 14px; background:#1a1a2e; border-radius:10px; margin-bottom:8px; border:1px solid #222;">
+	            <img src="${a.photo || NO_PHOTO}" style="width:42px; height:42px; border-radius:50%; object-fit:cover;">
+	            <div style="flex:1;">
+	                <div style="color:white; font-weight:700; font-size:0.85rem;">${esc(a.nome)} (${esc(a.eta)})</div>
+	                <div style="color:#888; font-size:0.7rem;">${esc(a.team)} • TL ${a.tl} / 2P ${a.due} / 3P ${a.tre}</div>
+	            </div>
+	            <button class="btn-small" onclick="editAthlete(${a.id})">✏️</button>
+	            <button class="btn-small" style="background:#d32f2f;" onclick="deleteAthlete(${a.id})">🗑️</button>
+	        </div>`).join('')
+	        : '<p style="color:#555; text-align:center; font-size:0.85rem;">Nessun atleta inserito.</p>';
+	}
 		
 </script>
 
