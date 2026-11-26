@@ -972,11 +972,13 @@ main { min-width: 0; } /* evita che il contenuto sfondi la griglia */
 								<option value="avanzate">Minibasket</option>
 							</select>
 							<select id="ath-team"></select>
-							<div style="display:grid; grid-template-columns:repeat(3,1fr); gap:10px;">
-								<input type="number" id="ath-tl" placeholder="Tiri liberi (mese)" min="0">
-								<input type="number" id="ath-due" placeholder="Canestri da 2 (mese)" min="0">
-								<input type="number" id="ath-tre" placeholder="Canestri da 3 (mese)" min="0">
+							<input type="text" id="ath-ruolo" placeholder="Ruolo (es. Playmaker, Guardia, Ala, Centro)">
+							<div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+								<input type="number" id="ath-numero" placeholder="Numero di maglia" min="0" max="99">
+								<input type="number" id="ath-anno" placeholder="Anno di ingresso in società" min="1977" max="2100">
 							</div>
+							<textarea id="ath-titoli" rows="3" placeholder="Titoli (uno per riga)"></textarea>
+							<textarea id="ath-traguardi" rows="3" placeholder="Traguardi (uno per riga)"></textarea>
 							<label style="color:#888; font-size:0.8rem;">Foto profilo (opzionale)</label>
 							<input type="file" id="ath-photo" accept="image/*">
 							<button class="btn-primary" id="ath-save-btn" onclick="saveAthlete()">SALVA ATLETA</button>
@@ -2621,10 +2623,6 @@ function renderMieiPunti() {
 	        return false;
 	    }
 	}
-	function athStats(a) {
-	    const tl = +a.tl || 0, due = +a.due || 0, tre = +a.tre || 0;
-	    return { canestri: tl + due + tre, punti: tl + due * 2 + tre * 3 };
-	}
 
 	// --- Pagine pubbliche ---
 	function showAthletes(sector, team) {
@@ -2650,19 +2648,23 @@ function renderMieiPunti() {
 	function renderAthleteDetail() {
 	    const a = athletes.find(x => x.id === athId);
 	    if (!a) { navigateTo('atleti'); return; }
-	    const s = athStats(a);
-	    const row = (l, v) => `<div class="stat-row"><span>${l}</span><b>${v}</b></div>`;
+	    const val = v => (v === undefined || v === null || String(v).trim() === '') ? '—' : esc(v);
+	    const row = (l, v) => `<div class="stat-row"><span>${l}</span><b>${val(v)}</b></div>`;
+	    const block = (l, v) => `<div style="padding:12px 0; border-bottom:1px solid #eee;">
+	        <span>${l}</span>
+	        <div style="margin-top:6px; font-weight:700; color:var(--primary); line-height:1.7;">${val(v).replace(/\n/g, '<br>')}</div>
+	    </div>`;
 	    document.getElementById('atleta-detail').innerHTML = `
 	        <img class="athlete-photo" src="${a.photo || NO_PHOTO}" alt="Profilo">
 	        <div>
-	            ${row('Nome e Cognome:', esc(a.nome))}
-	            ${row('Età:', esc(a.eta))}
-	            ${row('Livello:', esc(a.team))}
-	            ${row("Canestri totalizzati nell'ultimo mese:", s.canestri)}
-	            ${row("Tiri Liberi Realizzati nell'ultimo mese:", +a.tl || 0)}
-	            ${row("Canestri da 2 Realizzati nell'ultimo mese:", +a.due || 0)}
-	            ${row("Canestri da 3 Realizzati nell'ultimo mese:", +a.tre || 0)}
-	            ${row('Punteggio totale dei canestri:', s.punti)}
+	            ${row('Nome e Cognome:', a.nome)}
+	            ${row('Età:', a.eta)}
+	            ${row('Livello:', a.team)}
+	            ${row('Ruolo:', a.ruolo)}
+	            ${row('Numero di maglia:', a.numero)}
+	            ${row('In società dal:', a.anno)}
+	            ${block('Titoli:', a.titoli)}
+	            ${block('Traguardi:', a.traguardi)}
 	        </div>`;
 	}
 
@@ -2703,9 +2705,11 @@ function renderMieiPunti() {
 	            id, nome, eta,
 	            sector: document.getElementById('ath-sector').value,
 	            team: document.getElementById('ath-team').value,
-	            tl: +document.getElementById('ath-tl').value || 0,
-	            due: +document.getElementById('ath-due').value || 0,
-	            tre: +document.getElementById('ath-tre').value || 0,
+	            ruolo: document.getElementById('ath-ruolo').value.trim(),
+	            numero: document.getElementById('ath-numero').value,
+	            anno: document.getElementById('ath-anno').value,
+	            titoli: document.getElementById('ath-titoli').value.trim(),
+	            traguardi: document.getElementById('ath-traguardi').value.trim(),
 	            photo: photo ?? (old ? old.photo : '')
 	        };
 	        if (old) Object.assign(old, data); else athletes.push(data);
@@ -2714,7 +2718,7 @@ function renderMieiPunti() {
 	    file ? resizePhoto(file, finish) : finish(null);
 	}
 	function resetAthForm() {
-	    ['ath-edit-id', 'ath-nome', 'ath-eta', 'ath-tl', 'ath-due', 'ath-tre', 'ath-photo']
+	    ['ath-edit-id', 'ath-nome', 'ath-eta', 'ath-ruolo', 'ath-numero', 'ath-anno', 'ath-titoli', 'ath-traguardi', 'ath-photo']
 	        .forEach(id => document.getElementById(id).value = '');
 	    document.getElementById('ath-save-btn').innerText = 'SALVA ATLETA';
 	}
@@ -2725,9 +2729,11 @@ function renderMieiPunti() {
 	    document.getElementById('ath-eta').value = a.eta;
 	    document.getElementById('ath-sector').value = a.sector;
 	    fillAthTeams(a.team);
-	    document.getElementById('ath-tl').value = a.tl;
-	    document.getElementById('ath-due').value = a.due;
-	    document.getElementById('ath-tre').value = a.tre;
+	    document.getElementById('ath-ruolo').value = a.ruolo || '';
+	    document.getElementById('ath-numero').value = a.numero || '';
+	    document.getElementById('ath-anno').value = a.anno || '';
+	    document.getElementById('ath-titoli').value = a.titoli || '';
+	    document.getElementById('ath-traguardi').value = a.traguardi || '';
 	    document.getElementById('ath-save-btn').innerText = 'AGGIORNA ATLETA';
 	    document.getElementById('ath-nome').scrollIntoView({ behavior: 'smooth', block: 'center' });
 	}
@@ -2745,7 +2751,7 @@ function renderMieiPunti() {
 	            <img src="${a.photo || NO_PHOTO}" style="width:42px; height:42px; border-radius:50%; object-fit:cover;">
 	            <div style="flex:1;">
 	                <div style="color:white; font-weight:700; font-size:0.85rem;">${esc(a.nome)} (${esc(a.eta)})</div>
-	                <div style="color:#888; font-size:0.7rem;">${esc(a.team)} • TL ${a.tl} / 2P ${a.due} / 3P ${a.tre}</div>
+	                <div style="color:#888; font-size:0.7rem;">${esc(a.team)}${a.ruolo ? ' • ' + esc(a.ruolo) : ''}${a.numero ? ' • #' + esc(a.numero) : ''}</div>
 	            </div>
 	            <button class="btn-small" onclick="editAthlete(${a.id})">✏️</button>
 	            <button class="btn-small" style="background:#d32f2f;" onclick="deleteAthlete(${a.id})">🗑️</button>
